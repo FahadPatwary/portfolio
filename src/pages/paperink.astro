@@ -1,0 +1,124 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Ending from '../components/Ending.astro';
+import Limits from '../components/Limits.astro';
+import shot from '../assets/screens/paperink-window.png';
+import { links } from '../links';
+---
+<Base title="How I made PaperInk: Fahad Ahmed Patwary" description="Why I made PaperInk, a Windows app for writing on PDFs and changing their text, and what was hard.">
+  <section class="ink dark">
+    <div class="wrap">
+      <div class="page-top">
+        <p class="kicker">PaperInk, 2026</p>
+        <div class="sides">
+          <h1 class="t-headline">Write on a PDF <br />like it’s paper.</h1>
+          <div>
+            <p class="t-lead soft">A Windows app for reading PDFs, writing on them and changing their text. The idea and design are mine. It’s written in C# and .NET 10, with AI tools, and I review and test the code.</p>
+            <Button href={links.paperinkDownload} icon="download">Download PaperInk</Button>
+          </div>
+        </div>
+      </div>
+      <div class="window">
+        <div class="cut">
+          <Picture src={shot} alt="The PaperInk window: a PDF with handwriting on it, and a box to find and replace words." widths={[774, 1280, 1548, 2496]} sizes="(min-width: 1440px) 1280px, (min-width: 720px) 90vw, 774px" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+        </div>
+        <p class="t-label soft pens">Six pens. Your resting hand is ignored.</p>
+        <p class="t-label soft words">Change the PDF’s own words, across the whole file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="light section">
+    <div class="wrap split">
+      <h2 class="t-section">Why I made it</h2>
+      <div class="t-lead soft">
+        <p>I’ve taught my classmates since my first months at university. Later I bought a Wacom tablet and taught over Google Meet and Zoom.</p>
+        <p>One writing app felt right, but it was a three-month trial. When it ended, I couldn’t pay for it from Bangladesh. The others I tried were too limited.</p>
+        <p>In 2025 I began teaching more students online, and it got harder. In one lesson I had a PDF open in one app, my handwriting in another, then Word, then PowerPoint. My computer slowed down.</p>
+        <p>I also saw how many people panic when they have to edit a PDF. So I built one app for all of it, from scratch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="t-section">What I made</h2>
+        <p class="t-lead soft">One window where you read, write with a pen, and fix the PDF’s own text.</p>
+      </div>
+      <ul class="close-ups" role="list">
+        <li>
+          <div class="crop write"><Picture src={shot} alt="A PDF page in PaperInk with a highlight, a red circle and a handwritten note." widths={[1073, 1620, 2496]} sizes="(min-width: 860px) 1073px, 314vw" formats={['avif', 'webp']} /></div>
+          <h3 class="t-row">Write on it</h3>
+          <p class="soft">Six pens. It works with Wacom, XP-Pen, Huion and Surface pens.</p>
+        </li>
+        <li>
+          <div class="crop change"><Picture src={shot} alt="The PaperInk box for finding words in a PDF and replacing them." widths={[961, 1685, 2496]} sizes="(min-width: 860px) 1685px, 281vw" formats={['avif', 'webp']} /></div>
+          <h3 class="t-row">Change its words</h3>
+          <p class="soft">Edits are saved in the PDF’s own font, so other PDF readers show them too.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="light section">
+    <div class="wrap split">
+      <h2 class="t-section">What was hard</h2>
+      <div class="t-lead soft">
+        <p>Some apps wrote smoothly but were hard to use. Others looked good but did too little. I wanted both in one place. I tried the pen and the layout again and again, and kept the features people would really use.</p>
+        <p>Changing words inside a PDF was hard too. When you start an edit, PaperInk reads the page with OCR. Find and replace uses the same step, so you can change a word in the PDF itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <Limits items={[
+    'It runs on Windows 10 and 11. There is no Mac or phone version.',
+    'Windows may warn about an unknown publisher, because the installer isn’t signed yet.',
+    'If a PDF’s font is missing a letter, PaperInk uses the closest font on your PC.',
+    'Word and PowerPoint files need Microsoft Office or LibreOffice.',
+  ]} />
+
+  <Ending title="Is there a slow job in your day?" text="PaperInk takes care of one small thing people do by hand. Tell Alekkho about yours.">
+    <Button href={links.alekkho} icon="arrow-out">Write to Alekkho</Button>
+    <Button href="/gymrep/" kind="second" icon="arrow-right">See Gymrep next</Button>
+  </Ending>
+</Base>
+
+<style is:global>
+  .ink .page-top { padding-top: calc(112px + var(--f) * 64 / 1050) }
+  .ink .t-lead { margin: calc(16px - var(--f) * 6 / 1050) 0 calc(16px + var(--f) * 8 / 1050) }
+  .window { position: relative; margin-top: 40px }
+  .cut { overflow: hidden; height: 400px; margin-right: calc(-1 * var(--edge)); border-radius: 9px 0 0 0 }
+  .cut img { width: 774px; max-width: none; margin-left: -160px }
+  .window > p { display: none }
+  @media (min-width: 720px) {
+    .cut { height: auto; aspect-ratio: 1280 / 680; margin: 0; border-radius: 0 }
+    .cut img { width: 100%; margin: 0 }
+  }
+  @media (min-width: 860px) {
+    .sides { display: grid; grid-template-columns: 660fr 580fr; gap: 40px }
+    .window { margin-top: 149.5px }
+    .window > p { display: block; position: absolute; bottom: calc(100% + 61px) }
+    .window > p::after { content: ''; position: absolute; top: calc(100% + 9px); width: 1.25px; background: var(--line) }
+    .pens { left: 38.46%; transform: translateX(-50%) }
+    .words { right: 0 }
+    .window { container-type: inline-size }
+    .window > .pens::after { left: 50%; height: calc(52px + 4.4cqw) }
+    .window > .words::after { right: 11.38cqw; height: calc(52px + 9.3cqw) }
+  }
+
+  .close-ups { display: grid; gap: 32px 40px; margin-top: calc(40px + var(--f) * 24 / 1050) }
+  .close-ups h3 { margin: 20px 0 6px }
+  .crop { position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 342 / 220; border-radius: 6px }
+  .crop img { position: absolute; max-width: none }
+  .write img { width: 313.8cqw; left: -86.8cqw; top: -75.4cqw }
+  .change img { width: 281cqw; left: -178.3cqw; top: -21.6cqw }
+  @media (min-width: 720px) {
+    .close-ups { grid-template-columns: 1fr 1fr }
+    .crop { aspect-ratio: 620 / 360 }
+    .write img { width: 173.1cqw; left: -48cqw; top: -41.06cqw }
+    .change img { width: 271.7cqw; left: -172cqw; top: -21.8cqw }
+  }
+</style>

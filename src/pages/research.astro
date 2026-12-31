@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Drawing from '../components/Drawing.astro';
+import Ending from '../components/Ending.astro';
+import { links } from '../links';
+
+// An empty bar is 0.5 and a full bar is 1.0.
+const scores = [
+  { name: 'Stunting (short for their age)', score: '0.884' },
+  { name: 'Underweight', score: '0.880' },
+  { name: 'Wasting (thin for their height)', score: '0.817' },
+];
+const manuscripts = [
+  {
+    id: 'green-ai', drawing: 'research-smaller-model', name: 'A smaller, faster language model', label: 'Hybrid Green AI Framework',
+    result: 'The model shrank from 255 MB to 91 MB. Each run is 45% faster and uses 48% less energy. The blocks are drawn to scale.',
+    limit: 'The limit: it scored 70.8% accuracy. One step used alone, distillation, scored 84.6%, so the smallest model isn’t the most accurate.',
+    authors: 'Authors: Fahad Ahmed Patwary, Mirza Samawatun Nur Astha, Md Imrul Kayes, Md Sakib Hossain, Ruhani Alam',
+  },
+  {
+    id: 'goose-ids', drawing: 'research-power-grid', name: 'Finding attacks on power grids', label: 'Two-Stage GOOSE Anomaly Detection',
+    result: 'It found 98.5% of attack messages, in about 0.12 ms each.',
+    limit: 'The limit: it was tested on simulated traffic, and raised a false alarm on 6.1% of normal messages. One kind of attack, semantic spoofing, was found only 31% of the time.',
+    authors: 'Authors: Fahad Ahmed Patwary, Mirza Samawatun Nur Astha, Md. Shohrab Hossain (supervisor)',
+  },
+  {
+    id: 'malnutrition', drawing: 'research-child-growth', name: 'Screening children for malnutrition', label: 'Multimodal Malnutrition Screening',
+    result: 'It scored 0.884 for stunting on a national survey it had never seen.',
+    limit: 'The limit: 89% of the training data is from India. It works less well for infants and for richer families, and adding photos helped very little.',
+    authors: 'Authors: Fahad Ahmed Patwary, Md Imrul Kayes, Md Sakib Hossain',
+  },
+];
+---
+<Base title="Research: Fahad Ahmed Patwary" description="First-author manuscripts on small AI models, smart-grid security and child malnutrition screening.">
+  <section class="smaller dark">
+    <div class="wrap">
+      <div class="page-top">
+        <h1 class="t-headline">Smaller AI, for places with less</h1>
+        <p class="t-lead soft">I’m interested in AI that runs on ordinary devices and says clearly how sure it is. I’m the first author of three manuscripts. None is published yet.</p>
+      </div>
+      <Drawing name="research-smaller-model" width={232} height={254} eager />
+    </div>
+  </section>
+
+  <section class="light section" id="pustipath">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="t-section">PustiPath</h2>
+        <div class="t-lead soft">
+          <p>An Android app for health workers, to screen children for malnutrition. It works in Bangla first, and shows a green, yellow or red risk.</p>
+          <p>The three screening models run on the phone itself, in under 200 ms. I designed the system, did the research, and planned the security and testing, with 35 documented test cases. I used AI tools to write much of the code, and I directed and reviewed it.</p>
+        </div>
+      </div>
+      <div class="results">
+        <h3 class="t-row">How well it did on 8,784 children it had never seen</h3>
+        <ul role="list">
+          {scores.map((s) => <li>{s.name}, {s.score}<span class="bar" aria-hidden="true"><i style={`width:${((Number(s.score) - 0.5) * 200).toFixed(1)}%`}></i></span></li>)}
+        </ul>
+        <p class="soft">The score is ROC-AUC. An empty bar is 0.5, no better than tossing a coin. A full bar is 1.0, which is perfect. Tested on the Bangladesh DHS 2022 survey.</p>
+      </div>
+      <div class="results split">
+        <h3 class="t-row">What it can’t do yet</h3>
+        <ul class="soft" role="list">
+          <li>It shows a risk. It is not a diagnosis.</li>
+          <li>Health workers haven’t tested it in the field yet.</li>
+          <li>The app fills 7 of the 29 details the models can use.</li>
+          <li>Screening works offline. The chatbot and full data entry need internet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section" id="manuscripts">
+    <div class="wrap">
+      <h2 class="t-section">Three manuscripts</h2>
+      {manuscripts.map((m) => (
+        <article class="manuscript" id={m.id}>
+          <Drawing name={m.drawing} width={232} height={254} />
+          <div>
+            <h3 class="t-row">{m.name}</h3>
+            <p class="t-label soft">{m.label}</p>
+            <p class="t-lead">{m.result}</p>
+            <p class="soft">{m.limit}</p>
+            <p class="t-label soft">{m.authors}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Ending title="Would you like to read one?" text="Write to me and tell me which one. I’m happy to talk about the methods and the limits.">
+    <Button href={links.email} icon="mail">Email me</Button>
+    <Button href={links.cv} kind="second" icon="arrow-right">Read my CV</Button>
+  </Ending>
+</Base>
+
+<style is:global>
+  .smaller { padding-bottom: calc(20px + var(--f) * 56 / 1050) }
+  .smaller .t-headline { max-width: 620px }
+  .smaller .t-lead { max-width: 620px; margin-top: calc(18px + var(--f) * 10 / 1050) }
+  .smaller img { width: min(313px, 100%); margin: 12px 0 0 16px }
+  @media (min-width: 900px) {
+    .smaller .wrap { display: grid; grid-template-columns: 620fr calc(400px + (var(--f) - 510px) * 134 / 540); justify-content: space-between; column-gap: 40px }
+    .smaller .page-top { padding-top: calc(112px + var(--f) * 98 / 1050) }
+    .smaller img { width: 100%; margin: 120px 0 0 -6px }
+  }
+  .results { margin-top: calc(36px + var(--f) * 28 / 1050); padding-top: 28.5px; border-top: 1.5px solid var(--ground) }
+  .results ul { display: grid; gap: 12px }
+  .results:not(.split) ul { gap: calc(22px + var(--f) * 2 / 1050); margin-block: calc(22px + var(--f) * 2 / 1050) }
+  .results:not(.split) li { font-weight: 500; font-size: 1rem; line-height: 1.5 }
+  .results > p { max-width: 1000px }
+  .results.split { row-gap: 14px }
+  .bar { display: block; max-width: 1000px; height: 28px; margin-top: 8px; border: 1.25px solid var(--line) }
+  .bar i { display: block; height: 28px; margin: -1.25px; background: var(--ground); print-color-adjust: exact }
+
+  .manuscript { margin-top: calc(56px + var(--f) * 16 / 1050); padding-top: 32px; border-top: 1.25px solid var(--quiet) }
+  .manuscript > div { margin-top: 16px }
+  .manuscript > div > * + * { margin-top: 12px }
+  @media (min-width: 720px) {
+    .manuscript { display: grid; grid-template-columns: calc(200px + var(--f) * 124.8 / 1050) 1fr; gap: calc(24px + var(--f) * 56 / 1050); align-items: center }
+    .manuscript img { width: 100% }
+    .manuscript > div { margin: 0 }
+  }
+</style>

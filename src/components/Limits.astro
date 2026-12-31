@@ -1,0 +1,9 @@
+---
+interface Props { items: string[] }
+---
+<section class="dark deep section">
+  <div class="wrap split">
+    <h2 class="t-section">What it can’t do yet</h2>
+    <ul class="limits soft" role="list">{Astro.props.items.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>

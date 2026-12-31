@@ -1,0 +1,7 @@
+---
+// A finished drawing. Leave `alt` out when it only decorates.
+const files = import.meta.glob<string>('../assets/drawings/*.svg', { query: '?url&no-inline', import: 'default', eager: true });
+interface Props { name: string; width: number; height: number; alt?: string; eager?: boolean; class?: string }
+const { name, width, height, alt = '', eager = false, class: className } = Astro.props;
+---
+<img src={files[`../assets/drawings/${name}.svg`]} {width} {height} {alt} class={className} loading={eager ? 'eager' : 'lazy'} decoding="async" />

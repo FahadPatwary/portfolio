@@ -1,18 +1,20 @@
 # fahadpatwary.com
 
-Next.js (App Router, static export) + TypeScript + Tailwind CSS v4, content in MDX. Deployed on Cloudflare Pages.
+Six static pages and a 404 page, built with [Astro](https://astro.build). Hosted on Cloudflare.
 
-## Develop
-    npm run dev      # http://localhost:3000
-    npm run build    # static site in ./out
+## Work on it
+    npm install
+    npm run dev      # http://localhost:4321
+    npm run build    # makes the finished site in ./out
 
-## Deploy (Cloudflare Pages)
+## Publish (Cloudflare)
 - Build command: `npm run build`
-- Build output directory: `out`
-- Environment: `NODE_VERSION=22`, optional `NEXT_PUBLIC_CF_BEACON_TOKEN` (Cloudflare Web Analytics token)
-- Custom domain: add `fahadpatwary.com` under the Pages project > Custom domains.
+- Output folder: `out`
 
-## Content
-- `content/projects/*.mdx`, `content/research/*.mdx` (one file per page; frontmatter drives the cards)
-- Search the repo for `TODO` to find the facts still to fill in.
-- Put the CV at `public/Fahad_Ahmed_Patwary_CV.pdf`, paper PDFs in `public/papers/`, screenshots in `public/screenshots/`.
+## Where things are
+- `src/pages/`: one file for each page, with its words
+- `src/links.ts`: the menu and every link used more than once
+- `src/styles/global.css`: colours, type sizes, buttons, menu and footer
+- `src/assets/`: drawings, icons, product screens, fonts and photo
+- `public/`: the CV, icons, sharing picture, redirects (`_redirects`) and headers (`_headers`)
+- `scripts/make-moving-drawing.mjs`: groups the main drawing into layers so it can move once on Home

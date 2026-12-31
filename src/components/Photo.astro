@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/fahad-photo.jpg';
+interface Props { eager?: boolean }
+const { eager = false } = Astro.props;
+---
+<div class="photo">
+  <Picture src={photo} alt="Fahad Ahmed Patwary" widths={[342, 448, 612]} sizes="(min-width: 1100px) 448px, (min-width: 520px) 448px, calc(100vw - 48px)" formats={['avif', 'webp']} loading={eager ? 'eager' : 'lazy'} />
+  <i></i><i></i><i></i><i></i>
+</div>

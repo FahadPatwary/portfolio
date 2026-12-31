@@ -1,0 +1,10 @@
+---
+// Puts a small icon in the page and lets it take the colour of the text beside it.
+const files = import.meta.glob<string>('../assets/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+interface Props { name: 'arrow-right' | 'arrow-out' | 'download' | 'mail' | 'menu' | 'close' | 'place' | 'done' }
+const { name } = Astro.props;
+const svg = files[`../assets/icons/icon-${name}.svg`]
+  .replace(/stroke='#F3F7FF'/gi, "stroke='currentColor'")
+  .replace('<svg ', "<svg class='icon' aria-hidden='true' focusable='false' ");
+---
+<Fragment set:html={svg} />

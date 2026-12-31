@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Drawing from '../components/Drawing.astro';
+import Ending from '../components/Ending.astro';
+import Photo from '../components/Photo.astro';
+import { links } from '../links';
+
+const steps = [
+  { name: 'Listen', text: 'I go and see how the job is done today, and look for the part that wastes the most time.' },
+  { name: 'Design', text: 'I draw the smallest thing that would help, and show it before I build it.' },
+  { name: 'Build', text: 'I make it for the web, Windows or Android, whichever suits the people who will use it.' },
+  { name: 'Test', text: 'I check it, give it to people early, and let them tell me what comes next. Then I say plainly what it can’t do yet.' },
+];
+---
+<Base title="About Fahad Ahmed Patwary" description="A software engineer from Dhaka, how he works, and how he got here." person>
+  <section class="me dark">
+    <div class="wrap">
+      <div class="page-top">
+        <h1 class="t-headline">Hello, I’m Fahad.</h1>
+        <p class="t-intro">I like finding the small job that everyone has stopped noticing, and making it disappear.</p>
+        <p class="t-lead soft">I’m a software engineer in Dhaka and the founder of Alekkho.</p>
+        <div class="buttons">
+          <Button href={links.cv} icon="arrow-right" phoneIcon={false}>Read my CV</Button>
+          <Button href={links.email} kind="second" icon="mail">Email me</Button>
+        </div>
+      </div>
+      <Photo eager />
+    </div>
+  </section>
+
+  <section class="light section">
+    <div class="wrap split">
+      <h2 class="t-section">My story</h2>
+      <div class="t-lead soft">
+        <p>When I was small, I sat at a friend’s house every Friday, just to watch the computer and hope for a game. In class two I started asking for one of my own. In class four I got a laptop.</p>
+        <p>At first I only played games. A few months later I was more curious about typing and graphics. In class eight I learned HTML and CSS, then C, taking notes from a full set of video lectures.</p>
+        <p>In classes nine and ten I built WordPress websites for small businesses, and earned my first money from it. Later I went to buy a JavaScript book and came home with a Java one by mistake. So I started learning Java too.</p>
+        <p>In 2022 I started Computer Science at university, and began teaching my classmates in the first trimester. I still teach, now online. I also researched AI that is small enough for ordinary phones. In 2026 I started Alekkho.</p>
+        <p>Technology doesn’t scare me. I grew up with it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work dark section">
+    <div class="wrap">
+      <h2 class="t-section">How I work</h2>
+      <Drawing name="how-fahad-works" width={500} height={800} />
+      <ul role="list">
+        {steps.map((s) => <li><h3 class="t-row">{s.name}</h3><p class="soft">{s.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Ending title="How can I help?" text="If your organisation has a slow job, tell Alekkho about it. If you’re hiring or have a question, write to me.">
+    <Button href={links.alekkho} icon="arrow-out">Write to Alekkho</Button>
+    <Button href={links.email} kind="second" icon="mail">Email me</Button>
+  </Ending>
+</Base>
+
+<style is:global>
+  .me { --corner: var(--line); padding-bottom: calc(48.5px + var(--f) * 71.5 / 1050) }
+  .me .t-intro { max-width: 640px }
+  .me :is(.t-intro, .t-lead) { margin-top: calc(18px + var(--f) * 10 / 1050) }
+  .me .buttons { gap: 12px; margin-top: calc(30px + var(--f) * 10 / 1050) }
+  .me .photo { max-width: 480px; margin: 28px -16px 0 }
+  @media (min-width: 900px) {
+    .me .wrap { display: grid; grid-template-columns: 1fr calc(340px + (var(--f) - 510px) * 140 / 540); gap: 40px }
+    .me .photo { margin: calc(100px + var(--f) * 48 / 1050) -16px 0 16px; align-self: start }
+  }
+  .work img { width: min(100%, 460px); margin-block: 28px }
+  .work ul { display: grid; gap: calc(24px + var(--f) * 12 / 1050) }
+  .work li p { margin-top: 6px; max-width: 610px }
+  @media (min-width: 900px) {
+    .work .wrap { display: grid; grid-template: 1fr auto auto 1fr / 550fr 610fr; column-gap: calc(var(--f) * 120 / 1050) }
+    .work img { grid-area: 1 / 1 / -1 / 2; width: 100%; margin: 0 }
+    .work h2 { grid-area: 2 / 2; margin-bottom: 36px }
+    .work ul { grid-area: 3 / 2 }
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import mark from '../assets/mark/mark-on-dark.svg?url&inline';
+import Icon from '../components/Icon.astro';
+import { links, menu } from '../links';
+
+interface Props { title: string; description?: string; person?: boolean; missing?: boolean }
+const { title, description, person = false, missing = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const share = new URL('/share.png', Astro.site).href;
+const about = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Fahad Ahmed Patwary',
+  url: 'https://fahadpatwary.com/',
+  jobTitle: 'Software engineer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'Bangladesh' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'United International University' },
+  sameAs: [links.github, links.linkedin],
+});
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {missing ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Fahad Ahmed Patwary" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={share} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Fahad Ahmed Patwary. I build simple software for work still done by hand." />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    <meta name="theme-color" content="#0B1B34" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-archivo" preload />
+    <Font cssVariable="--font-narrow" preload />
+    {person && <script is:inline type="application/ld+json" set:html={about} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top dark">
+      <div class="wrap">
+        <a class="name" href="/"><img src={mark} width="32" height="32" alt="F" />Fahad Ahmed Patwary</a>
+        <nav class="menu" aria-label="Main">
+          <ul>{menu.map((m) => <li><a href={m.href}>{m.text}</a></li>)}</ul>
+        </nav>
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-label="Open the menu"><Icon name="menu" /></button>
+        <noscript>
+          <style>.menu-button { display: none !important }</style>
+          <a class="menu-link" href="#menu" aria-label="Open the menu"><Icon name="menu" /></a>
+        </noscript>
+      </div>
+    </header>
+
+    <dialog id="menu" class="dark" aria-label="Menu">
+      <div class="bar">
+        <a class="name" href="/"><img src={mark} width="32" height="32" alt="F" />Fahad Ahmed Patwary</a>
+        <a class="close" href="#" aria-label="Close the menu"><Icon name="close" /></a>
+      </div>
+      <nav aria-label="Main">
+        <ul>{menu.map((m) => <li><a href={m.href}>{m.text}</a></li>)}</ul>
+      </nav>
+      <p><a href={links.email}>fahadpatwary21@gmail.com</a><br />Dhaka, Bangladesh</p>
+    </dialog>
+
+    <main id="content" tabindex="-1"><slot /></main>
+
+    <footer class="dark">
+      <div class="wrap">
+        <p><img src={mark} width="32" height="32" alt="" />© 2027 Fahad Ahmed Patwary, Dhaka</p>
+        <ul>
+          <li><a href={links.github}>GitHub</a></li>
+          <li><a href={links.linkedin}>LinkedIn</a></li>
+          <li><a href={links.cv}>CV</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      // The bar that stays while scrolling. It takes over at the moment
+      // the words reach their place in the smaller bar, so nothing jumps.
+      const top = document.querySelector<HTMLElement>('.top')!;
+      const row = top.querySelector<HTMLElement>('.wrap')!;
+      let start = 0;
+      const stay = () => top.classList.toggle('scrolling', scrollY > start);
+      const measure = () => { top.classList.remove('scrolling'); start = Math.max(0, (row.offsetHeight - 68) / 2); stay(); };
+      addEventListener('scroll', stay, { passive: true });
+      addEventListener('resize', measure);
+      measure();
+
+      // The phone menu. A native dialog keeps the page behind it out of reach,
+      // closes with Escape and gives the focus back to the button.
+      const menu = document.querySelector<HTMLDialogElement>('#menu')!;
+      const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+      const close = menu.querySelector<HTMLAnchorElement>('.close')!;
+      const wide = matchMedia('(min-width: 720px)');
+      close.setAttribute('role', 'button');
+      button.addEventListener('click', () => { menu.showModal(); close.focus(); });
+      close.addEventListener('click', (e) => { e.preventDefault(); menu.close(); });
+      wide.addEventListener('change', () => menu.close());
+      menu.addEventListener('click', (e) => {
+        const link = (e.target as Element).closest('a');
+        if (link && link !== close) menu.close();
+      });
+      menu.addEventListener('keydown', (e) => {
+        if (e.key === ' ' && document.activeElement === close) { e.preventDefault(); menu.close(); }
+        if (e.key !== 'Tab') return;
+        const all = [...menu.querySelectorAll<HTMLElement>('a')];
+        const end = e.shiftKey ? all[0] : all[all.length - 1];
+        if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? all[all.length - 1] : all[0]).focus(); }
+      });
+    </script>
+  </body>
+</html>

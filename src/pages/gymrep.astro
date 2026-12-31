@@ -1,0 +1,133 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Drawing from '../components/Drawing.astro';
+import Ending from '../components/Ending.astro';
+import Limits from '../components/Limits.astro';
+import pull from '../assets/screens/gymrep-pull.png';
+import lower from '../assets/screens/gymrep-lower.png';
+import hold from '../assets/screens/gymrep-hold.png';
+import { links } from '../links';
+
+const screens = [
+  { src: pull, alt: 'The Gymrep screen for Pull. It is yellow.' },
+  { src: lower, alt: 'The Gymrep screen for Lower. It is black.' },
+  { src: hold, alt: 'The Gymrep screen for Hold. It is red.' },
+];
+const labels = ['The words say what to do now.', 'You can read the colour from far away.', 'The ring shows the rep and the time left.', 'The phone can stay in your pocket.'];
+---
+<Base title="How I made Gymrep: Fahad Ahmed Patwary" description="Why I made Gymrep, a workout app that talks you through each rep, and what it can't do yet.">
+  <section class="lift dark">
+    <div class="wrap">
+      <div class="page-top">
+        <p class="kicker">Gymrep, 2026</p>
+        <h1 class="t-headline">You lift. <br />It counts.</h1>
+        <p class="t-lead soft">A workout app that talks you through each rep, so you don’t have to count or look at your phone. The idea and design are mine. It’s written in plain HTML, CSS and JavaScript, with AI tools, and I review and test the code.</p>
+        <div class="buttons"><Button href={links.gymrepApp} icon="arrow-out">Open Gymrep</Button></div>
+      </div>
+      <div class="apart">
+        <Drawing name="gymrep-taken-apart" width={816} height={980} eager alt="The Gymrep screen taken apart into layers: the words, the rep count on yellow, and the phone." />
+        <ul class="t-label soft" role="list">{labels.map((l) => <li>{l}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="light section">
+    <div class="wrap split">
+      <h2 class="t-section">Why I made it</h2>
+      <div class="t-lead soft">
+        <p>In 2026 I joined a gym. My trainer gave me a plan, and I wrote it down on my phone. I kept taking the phone out to see what came next, and I still missed things.</p>
+        <p>The timing was harder. On an incline chest press you push, hold for three or four seconds, then come down. As a beginner, I couldn’t keep it in step.</p>
+        <p>My trainer looks after many people at once, so I couldn’t keep asking. I wanted something that would guide me through my trainer’s plan and remember what I’d done. So I built it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <div class="split">
+        <h2 class="t-section">What I made</h2>
+        <p class="t-lead soft">A coach that tells you when to lift, lower and hold. You can paste in your trainer’s plan. The screen changes colour with each part, so one look is enough.</p>
+      </div>
+      <div class="rep">
+        <div class="screens">
+          {screens.map((s) => <Picture src={s.src} alt={s.alt} widths={[214, 330, 492]} sizes="(min-width: 1100px) 246px, (min-width: 720px) 20vw, 30vw" formats={['avif', 'webp']} />)}
+        </div>
+        <div class="scale">
+          <p><span class="computer-only">Pull, 1 second</span><span class="phone-only">Pull, 1 s</span></p>
+          <p><span class="computer-only">Lower, 2 seconds</span><span class="phone-only">Lower, 2 s</span></p>
+          <p><span class="computer-only">Hold, 1 second</span><span class="phone-only">Hold, 1 s</span></p>
+        </div>
+        <p class="t-label soft"><span class="computer-only">One rep of a lat pulldown. The line is drawn to scale.</span><span class="phone-only">One rep, drawn to scale</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="light section">
+    <div class="wrap split">
+      <h2 class="t-section">What I decided</h2>
+      <div class="t-lead soft">
+        <p>I have an iPhone, but an iPhone app would leave out everyone on Android, and publishing one takes extra work. So I made Gymrep a web app. It opens in the browser, and you can install it and use it offline.</p>
+        <p>An earlier project helped me choose. I had built a media player for Windows and Mac with Electron, and ran into problems I didn’t want again.</p>
+      </div>
+    </div>
+  </section>
+
+  <Limits items={[
+    'It can’t play songs saved inside Spotify or YouTube Music. You play them in their own app, and the coach speaks over them.',
+    'With other music apps, Gymrep must stay open with the screen on.',
+    'On an iPhone, silent mode must be off to hear the coach.',
+    'The app and its voice are only in English.',
+  ]} />
+
+  <Ending title="Is there a slow job in your day?" text="Gymrep takes care of one small thing people do by hand. Tell Alekkho about yours.">
+    <Button href={links.alekkho} icon="arrow-out">Write to Alekkho</Button>
+    <Button href="/paperink/" kind="second" icon="arrow-right">See PaperInk next</Button>
+  </Ending>
+</Base>
+
+<style is:global>
+  .lift { padding-bottom: 48px }
+  .lift .page-top { max-width: 560px }
+  .lift .t-lead { margin-top: calc(16px + var(--f) * 8 / 1050) }
+  .lift .buttons { margin-top: calc(28px + var(--f) * 8 / 1050) }
+  .apart { position: relative; margin: 16px -13px 0; max-width: 480px }
+  .apart img { width: 100% }
+  .apart ul { display: none }
+  @media (min-width: 720px) {
+    .apart ul { display: block }
+    .apart li { position: absolute; left: calc(100% + 17px); width: 128px; transform: translateY(-11px) }
+    .apart li::before { content: ''; position: absolute; right: calc(100% + 12px); top: 11px; width: var(--long); height: 1.25px; background: var(--line) }
+    .apart { --d: 480px }
+    .apart li:nth-child(1) { top: 16%; --long: calc(5px + var(--d) * .0245) }
+    .apart li:nth-child(2) { top: 42.65%; --long: calc(5px + var(--d) * .0355) }
+    .apart li:nth-child(3) { top: 51.5%; --long: calc(5px + var(--d) * .424) }
+    .apart li:nth-child(3)::before { background: linear-gradient(90deg, var(--ground) 67%, var(--line) 67%) }
+    .apart li:nth-child(4) { top: 65.3%; --long: calc(5px + var(--d) * .1225) }
+  }
+  @media (min-width: 1100px) {
+    .lift { padding-bottom: 12px }
+    .lift .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto }
+    .lift .page-top { max-width: 500px; padding-bottom: 60px }
+    .apart { --d: calc(460px + (var(--f) - 710px) * 209 / 340); width: var(--d); max-width: none; margin: 84px calc(103px - (var(--f) - 710px) * 18 / 340) 0 0; align-self: start }
+  }
+
+  .rep { padding-bottom: calc(7px + var(--f) * 4 / 1050); margin-top: calc(44px + var(--f) * 28 / 1050); text-align: center }
+  .screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.1%; justify-items: center }
+  .screens picture { width: 100% }
+  .screens img { width: 100%; max-width: 246px; margin-inline: auto }
+  .scale { --tick: 17px; display: grid; grid-template-columns: 1fr 2fr 1fr; margin: 20px 0 11px; font: 500 1rem/1.3125 var(--font-narrow) }
+  .scale p { position: relative; padding-top: calc(var(--tick) + 7px) }
+  .scale p::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--tick); border-left: 1.25px solid var(--line); background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1.25px no-repeat }
+  .scale p:last-child::before { border-right: 1.25px solid var(--line) }
+  .scale p:first-child { text-align: left }
+  .scale p:last-child { text-align: right }
+  @media (min-width: 720px) {
+    .screens { grid-template-columns: 1fr 2fr 1fr; gap: 0 }
+    .screens picture { width: 88% }
+    .screens picture:nth-child(2) { width: 44% }
+    .scale { --tick: 21px; margin: 26px 0 20px; font: 500 1rem/1.5 var(--font-archivo) }
+    .scale p:is(:first-child, :last-child) { text-align: center }
+  }
+</style>

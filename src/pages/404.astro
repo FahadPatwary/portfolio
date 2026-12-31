@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="This page isn’t here: Fahad Ahmed Patwary" missing>
+  <section class="missing dark">
+    <div class="wrap page-top">
+      <h1 class="t-headline">This page isn’t here.</h1>
+      <Button href="/" icon="arrow-right">Home</Button>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .missing { min-height: calc(100vh - 112px); padding-bottom: 80px }
+  .missing .button { margin-top: calc(28px + var(--f) * 8 / 1050) }
+</style>

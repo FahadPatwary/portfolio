@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; kind?: 'main' | 'second'; icon?: 'arrow-right' | 'arrow-out' | 'download' | 'mail'; phoneIcon?: boolean }
+const { href, kind = 'main', icon, phoneIcon = true } = Astro.props;
+---
+<a href={href} class:list={['button', kind, { 'no-phone-icon': !phoneIcon }]}><slot />{icon && <Icon name={icon} />}</a>

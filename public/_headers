@@ -1,0 +1,11 @@
+# Files with a code in their name never change, so browsers can keep them.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Test versions must not be in Google.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex

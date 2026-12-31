@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string }
+---
+<a href={Astro.props.href} class="text-link"><span><slot /></span><Icon name="arrow-right" /></a>

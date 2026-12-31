@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Ending from '../components/Ending.astro';
+import { links } from '../links';
+
+interface Item { name: string; note: string; points?: string[] }
+const sections: { title: string; items: Item[] }[] = [
+  { title: 'Experience', items: [
+    { name: 'Founder and software engineer, Alekkho', note: 'Dhaka, 2026 to now', points: [
+      'Designed and built Gymrep, a voice-guided workout app that runs in the browser.',
+      'Designed and built PaperInk, a Windows app for writing on and editing PDFs.',
+      'Offer software and IT help to small organisations.',
+    ] },
+    { name: 'Tutor', note: '2022 to now', points: [
+      'Have taught classmates since my first trimester at university, including over Google Meet and Zoom.',
+      'Since 2025, also teach programming and basic computing to more students online.',
+    ] },
+    { name: 'Freelance web developer', note: '2017 to 2018', points: ['Built WordPress websites for small businesses.'] },
+  ] },
+  { title: 'Research', items: [
+    { name: 'PustiPath', note: 'Android app for child malnutrition screening', points: [
+      'Designed the system: Flutter app, three on-device ONNX models, Firebase and a Next.js dashboard.',
+      'Documented 35 test cases, with automated tests in pytest, Selenium and Appium.',
+    ] },
+    { name: 'Three manuscripts, first author', note: 'Not yet published', points: [
+      'Hybrid Green AI Framework. Cut DistilBERT’s size by 64.4% and energy per run by 47.8%.',
+      'Two-Stage GOOSE Anomaly Detection. 98.5% recall on simulated smart-grid traffic.',
+      'Multimodal Malnutrition Screening. ROC-AUC 0.884 for stunting on an unseen national survey.',
+    ] },
+  ] },
+  { title: 'Education', items: [
+    { name: 'B.Sc. in Computer Science and Engineering', note: 'United International University, 2022 to 2026' },
+    { name: 'HSC, GPA 5.00', note: 'Birshrestha Munshi Abdur Rouf Public College, 2021' },
+    { name: 'SSC, GPA 5.00', note: 'Motijheel Model High School, 2019' },
+  ] },
+];
+const skills = [
+  ['Languages', 'Python, Java, JavaScript, TypeScript, C#, SQL, C, C++'],
+  ['Web and apps', 'HTML, CSS, React, Next.js, Node.js, .NET, Tailwind CSS, Firebase, REST APIs'],
+  ['Testing', 'Selenium, Appium, pytest, Postman'],
+  ['AI', 'PyTorch, ONNX Runtime, LightGBM, XGBoost, pandas, NumPy'],
+  ['Tools', 'Git, Linux, Docker, Figma, MySQL, MongoDB'],
+];
+const certificates: Item[] = [
+  { name: 'Software Engineer', note: 'HackerRank, 2026' },
+  { name: 'CCNA: Introduction to Networks', note: 'Cisco Networking Academy, 2023' },
+];
+---
+<Base title="CV: Fahad Ahmed Patwary" description="Experience, projects, research and education. Read it online or download the PDF.">
+  <section class="cv-top dark">
+    <div class="wrap">
+      <div>
+        <h1 class="t-headline">My CV</h1>
+        <p class="t-lead soft">Fahad Ahmed Patwary. Software engineer and founder of Alekkho.</p>
+      </div>
+      <Button href={links.pdf} icon="download">Download the PDF</Button>
+    </div>
+  </section>
+
+  <div class="cv light">
+    <div class="wrap">
+      <section>
+        <h2 class="t-row">In short</h2>
+        <p class="t-lead">Software engineer who has designed and built a workout web app and a Windows PDF app. First author of three AI research manuscripts, not yet published.</p>
+      </section>
+      {sections.map((s) => (
+        <section>
+          <h2 class="t-row">{s.title}</h2>
+          <div class="items">
+            {s.items.map((i) => (
+              <div>
+                <h3>{i.name}</h3>
+                <p class="soft">{i.note}</p>
+                {i.points && <ul>{i.points.map((p) => <li>{p}</li>)}</ul>}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+      <section>
+        <h2 class="t-row">Skills</h2>
+        <dl class="items">
+          {skills.map(([name, list]) => <div><dt>{name}</dt><dd class="soft">{list}</dd></div>)}
+        </dl>
+      </section>
+      <section>
+        <h2 class="t-row">Certificates</h2>
+        <div class="items">{certificates.map((i) => <div><h3>{i.name}</h3><p class="soft">{i.note}</p></div>)}</div>
+      </section>
+      <section>
+        <h2 class="t-row">Languages</h2>
+        <p>Bangla and English</p>
+      </section>
+    </div>
+  </div>
+
+  <Ending title="Would you like to talk?" text="Tell me what you’re working on, and I’ll answer myself.">
+    <Button href={links.email} icon="mail">Email me</Button>
+    <Button href="/about/" kind="second" icon="arrow-right">More about me</Button>
+  </Ending>
+</Base>
+
+<style is:global>
+  .cv-top { padding: calc(112px + var(--f) * 78 / 1050) 0 calc(56.5px + var(--f) * 23.5 / 1050) }
+  .cv-top p { margin: 12px 0 18px }
+  @media (min-width: 720px) {
+    .cv-top .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px }
+    .cv-top p { margin-bottom: 0 }
+  }
+  .cv { padding-block: calc(48px + var(--f) * 32 / 1050) }
+  .cv section { padding: calc(24.5px + var(--f) * 8 / 1050) 0 calc(36px + var(--f) * 12 / 1050); border-top: 1.5px solid var(--ground) }
+  .cv h2 { margin-bottom: 16px }
+  .cv :is(h3, dt) { font-weight: 500; font-size: 1rem; line-height: 1.5 }
+  .items { display: grid; gap: calc(22px + var(--f) * 6 / 1050) }
+  .items p { margin-top: 6px }
+  .items ul { margin-top: 6px; padding-left: 25.5px; list-style: disc }
+  .items li::marker { font-size: .8em }
+  .items dd { margin-top: 4px }
+  @media (min-width: 720px) {
+    .cv section { display: grid; grid-template-columns: 340fr 900fr; gap: 40px }
+    .cv h2 { margin: 0 }
+    .cv dl > div { display: grid; grid-template-columns: 180fr 696fr; gap: 24px }
+    .items dd { margin: 0 }
+  }
+
+  /* One clean A4 copy */
+  @page { size: A4; margin: 14mm 16mm }
+  @media print {
+    html, body { background: #fff }
+    .skip, .cv-top .button, .ending, footer { display: none !important }
+    .cv-top, .cv { padding: 0; background: #fff !important; color: #000 !important; --soft-text: #333 }
+    .wrap { width: 100% }
+    .cv-top .t-headline { font-size: 24pt; line-height: 28pt; letter-spacing: -.02em }
+    .cv-top p { margin: 0 0 8pt; font-size: 11pt; line-height: 15pt }
+    .cv section { display: grid; grid-template-columns: 32mm 1fr; gap: 6mm; padding: 6.5pt 0; border-top: .75pt solid #000 }
+    .cv h2 { margin: 0; font-size: 12pt; line-height: 15pt; letter-spacing: 0 }
+    .cv :is(p, li, dd, dt, h3) { margin-top: 0; font-size: 9.5pt; line-height: 12.5pt }
+    .items { gap: 4pt }
+    .items ul { margin-top: 1pt; padding-left: 12pt }
+    .cv dl > div { display: grid; grid-template-columns: 28mm 1fr; gap: 0 }
+    .items > div { break-inside: avoid }
+    .cv h2 { break-after: avoid }
+  }
+</style>
