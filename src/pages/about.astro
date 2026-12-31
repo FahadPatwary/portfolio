@@ -4,6 +4,7 @@ import Button from '../components/Button.astro';
 import Drawing from '../components/Drawing.astro';
 import Ending from '../components/Ending.astro';
 import Photo from '../components/Photo.astro';
+import StorySteps from '../components/StorySteps.astro';
 import { links } from '../links';
 
 const steps = [
@@ -29,14 +30,15 @@ const steps = [
     </div>
   </section>
 
-  <section class="light section">
+  <section class="story light section">
     <div class="wrap split">
       <h2 class="t-section">My story</h2>
+      <StorySteps />
       <div class="t-lead soft">
         <p>When I was small, I sat at a friend’s house every Friday, just to watch the computer and hope for a game. In class two I started asking for one of my own. In class four I got a laptop.</p>
         <p>At first I only played games. A few months later I was more curious about typing and graphics. In class eight I learned HTML and CSS, then C, taking notes from a full set of video lectures.</p>
         <p>In classes nine and ten I built WordPress websites for small businesses, and earned my first money from it. Later I went to buy a JavaScript book and came home with a Java one by mistake. So I started learning Java too.</p>
-        <p>In 2022 I started Computer Science at university, and began teaching my classmates in the first trimester. I still teach, now online. I also researched AI that is small enough for ordinary phones. In 2026 I started Alekkho.</p>
+        <p>In 2022 I started Computer Science at university, and began teaching my classmates in the first trimester. I still teach, now online. I also researched AI that is small enough for ordinary phones. In 2026 I started <a href="https://alekkho.com/">Alekkho</a>.</p>
         <p>Technology doesn’t scare me. I grew up with it.</p>
       </div>
     </div>
@@ -67,6 +69,12 @@ const steps = [
   @media (min-width: 900px) {
     .me .wrap { display: grid; grid-template-columns: 1fr calc(340px + (var(--f) - 510px) * 140 / 540); gap: 40px }
     .me .photo { margin: calc(100px + var(--f) * 48 / 1050) -16px 0 16px; align-self: start }
+  }
+  .story { overflow: hidden }
+  .story .wrap { position: relative }
+  .story-steps { right: -12px; top: calc(-1 * var(--pad) + 24px); width: clamp(110px, 100vw - 220px, 200px) }
+  @media (min-width: 860px) {
+    .story-steps { right: auto; left: 0; top: auto; bottom: 0; width: calc(50% - 60px) }
   }
   .work img { width: min(100%, 460px); margin-block: 28px }
   .work ul { display: grid; gap: calc(24px + var(--f) * 12 / 1050) }

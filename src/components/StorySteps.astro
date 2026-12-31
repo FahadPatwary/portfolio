@@ -1,0 +1,43 @@
+---
+// Decoration behind "My story": one tile for each part of it, rising like steps.
+// Each tile is its own picture so the browser can move it smoothly without redrawing.
+const signs = [
+  // games
+  `<rect x="-29" y="-16" width="58" height="32" rx="16"/><path d="M-15 -7V7M-22 0H-8"/><circle cx="12" cy="4" r="2.5"/><circle cx="19" cy="-4" r="2.5"/>`,
+  // HTML, CSS and C
+  `<path d="M-14 -16L-29 0L-14 16M14 -16L29 0L14 16M6 -20L-6 20"/>`,
+  // websites
+  `<rect x="-29" y="-24" width="58" height="48" rx="4"/><path d="M-29 -11H29M-20 0H2M-20 9H-6"/><rect x="9" y="-3" width="13" height="16" rx="1"/>`,
+  // the Java book
+  `<path d="M-23 -26H17A6 6 0 0 1 23 -20V26H-17A6 6 0 0 1 -23 20ZM-23 20A6 6 0 0 1 -17 14H23M-10 -14H11M-10 -5H5"/>`,
+  // AI on a phone
+  `<rect x="-17" y="-29" width="34" height="58" rx="6"/><path d="M-6 -9L6 0L-6 11"/><circle cx="-7" cy="-11" r="3.5"/><circle cx="8" cy="0" r="3.5"/><circle cx="-7" cy="12" r="3.5"/>`,
+];
+const flat = 'matrix(.866 -.5 .866 .5 0 0)';
+---
+<div class="story-steps" aria-hidden="true">
+  {signs.map((sign, i) => (
+    <div style={`--i: ${i}`}>
+      <svg class="spot" viewBox="-80 -50 160 110"><g transform={flat}><rect x="-45" y="-45" width="90" height="90" rx="12" /></g></svg>
+      <svg class="tile" viewBox="-80 -50 160 110">
+        <g transform={`translate(0 9) ${flat}`}><rect class="side" x="-45" y="-45" width="90" height="90" rx="12" /></g>
+        <path class="side" d="M-71.9 0V9M71.9 0V9" />
+        <g transform={flat}><rect class="face" x="-45" y="-45" width="90" height="90" rx="12" /><g class="sign" set:html={sign} /></g>
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  .story-steps { position: absolute; isolation: isolate; aspect-ratio: 592 / 400; pointer-events: none }
+  .story-steps > div { position: absolute; width: 27.03%; left: calc(var(--i) * 18.24%); bottom: calc(var(--i) * 15.5%); z-index: calc(5 - var(--i)) }
+  svg { display: block; width: 100%; overflow: visible; fill: none; stroke: #8FACD6; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+  .spot { stroke: #B3C7E6; stroke-dasharray: 4 5 }
+  .tile { position: absolute; inset: 0; transform: translateY(-26%); animation: float 7s ease-in-out calc(var(--i) * 1s - 7s) infinite alternate }
+  .side { fill: #C3D4EE }
+  .face { fill: #F3F7FF }
+  .sign { stroke: #5F84BC; stroke-width: 2.25 }
+  @keyframes float { from { transform: translateY(-16%) } to { transform: translateY(-38%) } }
+  @media (prefers-reduced-motion: reduce) { .tile { animation: none } }
+  @media print { .story-steps { display: none } }
+</style>
