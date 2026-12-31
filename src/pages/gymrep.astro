@@ -17,14 +17,17 @@ const screens = [
 ];
 const labels = ['The words say what to do now.', 'You can read the colour from far away.', 'The ring shows the rep and the time left.', 'The phone can stay in your pocket.'];
 ---
-<Base crumb="Gymrep" title="How I made Gymrep: Fahad Ahmed Patwary" description="Why I made Gymrep, a workout app that talks you through each rep, and what it can't do yet.">
+<Base about={{ '@type': 'WebApplication', '@id': 'https://alekkho.com/gymrep/#app', name: 'Gymrep', url: 'https://gymrep.alekkho.com' }} crumb="Gymrep" title="How I made Gymrep: Fahad Ahmed Patwary" description="Why I made Gymrep, a workout app that talks you through each rep, and what it can't do yet.">
   <section class="lift dark">
     <div class="wrap">
       <div class="page-top">
         <p class="kicker">Gymrep, 2026</p>
         <h1 class="t-headline">You lift. <br />It counts.</h1>
         <p class="t-lead soft">A workout app that talks you through each rep, so you don’t have to count or look at your phone. The idea and design are mine. It’s written in plain HTML, CSS and JavaScript, with AI tools, and I review and test the code.</p>
-        <div class="buttons"><Button href={links.gymrepApp} icon="arrow-out">Open Gymrep</Button></div>
+        <div class="buttons">
+          <Button href={links.gymrepApp} icon="arrow-out">Open Gymrep</Button>
+          <Button href={links.gymrepOnAlekkho} kind="second" icon="arrow-out">Gymrep on Alekkho</Button>
+        </div>
       </div>
       <div class="apart">
         <Drawing name="gymrep-taken-apart" width={816} height={980} eager alt="The Gymrep screen taken apart into layers: the words, the rep count on yellow, and the phone." />

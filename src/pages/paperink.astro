@@ -7,7 +7,7 @@ import Limits from '../components/Limits.astro';
 import shot from '../assets/screens/paperink-window.png';
 import { links } from '../links';
 ---
-<Base crumb="PaperInk" title="How I made PaperInk: Fahad Ahmed Patwary" description="Why I made PaperInk, a Windows app for writing on PDFs and changing their text, and what was hard.">
+<Base about={{ '@type': 'SoftwareApplication', '@id': 'https://alekkho.com/paperink/#app', name: 'PaperInk', url: 'https://alekkho.com/paperink/' }} crumb="PaperInk" title="How I made PaperInk: Fahad Ahmed Patwary" description="Why I made PaperInk, a Windows app for writing on PDFs and changing their text, and what was hard.">
   <section class="ink dark">
     <div class="wrap">
       <div class="page-top">
@@ -16,7 +16,10 @@ import { links } from '../links';
           <h1 class="t-headline">Write on a PDF <br />like it’s paper.</h1>
           <div>
             <p class="t-lead soft">A Windows app for reading PDFs, writing on them and changing their text. The idea and design are mine. It’s written in C# and .NET 10, with AI tools, and I review and test the code.</p>
-            <Button href={links.paperinkDownload} icon="download">Download PaperInk</Button>
+            <div class="buttons">
+              <Button href={links.paperinkDownload} icon="download">Download PaperInk</Button>
+              <Button href={links.paperinkOnAlekkho} kind="second" icon="arrow-out">PaperInk on Alekkho</Button>
+            </div>
           </div>
         </div>
       </div>

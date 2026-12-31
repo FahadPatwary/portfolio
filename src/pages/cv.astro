@@ -4,10 +4,10 @@ import Button from '../components/Button.astro';
 import Ending from '../components/Ending.astro';
 import { links } from '../links';
 
-interface Item { name: string; note: string; points?: string[] }
+interface Item { name: string; at?: { name: string; href: string }; note: string; points?: string[] }
 const sections: { title: string; items: Item[] }[] = [
   { title: 'Experience', items: [
-    { name: 'Founder and software engineer, Alekkho', note: 'Dhaka, 2026 to now', points: [
+    { name: 'Founder and software engineer', at: { name: 'Alekkho', href: links.alekkhoHome }, note: 'Dhaka, 2026 to now', points: [
       'Designed and built Gymrep, a voice-guided workout app that runs in the browser.',
       'Designed and built PaperInk, a Windows app for writing on and editing PDFs.',
       'Offer software and IT help to small organisations.',
@@ -70,7 +70,7 @@ const certificates: Item[] = [
           <div class="items">
             {s.items.map((i) => (
               <div>
-                <h3>{i.name}</h3>
+                <h3>{i.name}{i.at && <Fragment>, <a href={i.at.href}>{i.at.name}</a></Fragment>}</h3>
                 <p class="soft">{i.note}</p>
                 {i.points && <ul>{i.points.map((p) => <li>{p}</li>)}</ul>}
               </div>

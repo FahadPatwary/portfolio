@@ -5,14 +5,15 @@ import mark from '../assets/mark/mark-on-dark.svg?url&inline';
 import Icon from '../components/Icon.astro';
 import { links, menu } from '../links';
 
-interface Props { title: string; description?: string; person?: boolean; crumb?: string; missing?: boolean }
-const { title, description, person = false, crumb, missing = false } = Astro.props;
+interface Props { title: string; description?: string; person?: boolean; crumb?: string; about?: object; alekkho?: boolean; missing?: boolean }
+const { title, description, person = false, crumb, about, alekkho = true, missing = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const share = new URL('/share.png', Astro.site).href;
 const home = 'https://fahadpatwary.com/';
 
 // What search engines read. The ids let every page point at the same person and site.
 // `person` marks the pages that are about Fahad: only those carry the full description.
+// The Research page must not name Alekkho, so it sets `alekkho` to false.
 const me = { '@id': home + '#person' };
 const page = {
   '@type': person ? 'ProfilePage' : 'WebPage',
@@ -23,6 +24,7 @@ const page = {
   inLanguage: 'en',
   isPartOf: { '@id': home + '#website' },
   ...(person ? { mainEntity: me } : { author: me }),
+  ...(about && { about }),
 };
 const website = {
   '@type': 'WebSite',
@@ -45,9 +47,9 @@ const fahad = {
     description: 'Software engineer in Dhaka. Founder of Alekkho and maker of Gymrep and PaperInk.',
     address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'United International University' },
-    worksFor: { '@type': 'Organization', name: 'Alekkho', url: 'https://alekkho.com/' },
+    worksFor: { '@type': 'Organization', '@id': 'https://alekkho.com/#organization', name: 'Alekkho', alternateName: 'আলেখ্য', url: links.alekkhoHome },
   }),
-  sameAs: [links.github, links.linkedin],
+  sameAs: [links.github, links.linkedin, ...(alekkho ? [links.alekkhoAbout] : [])],
 };
 const trail = {
   '@type': 'BreadcrumbList',
@@ -81,8 +83,8 @@ const data = JSON.stringify({ '@context': 'https://schema.org', '@graph': [page,
       </>
     )}
     <meta name="theme-color" content="#0B1B34" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48 96x96 192x192" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-archivo" preload />
     <Font cssVariable="--font-narrow" preload />
@@ -129,17 +131,6 @@ const data = JSON.stringify({ '@context': 'https://schema.org', '@graph': [page,
     </footer>
 
     <script>
-      // The bar that stays while scrolling. It takes over at the moment
-      // the words reach their place in the smaller bar, so nothing jumps.
-      const top = document.querySelector<HTMLElement>('.top')!;
-      const row = top.querySelector<HTMLElement>('.wrap')!;
-      let start = 0;
-      const stay = () => top.classList.toggle('scrolling', scrollY > start);
-      const measure = () => { top.classList.remove('scrolling'); start = Math.max(0, (row.offsetHeight - 68) / 2); stay(); };
-      addEventListener('scroll', stay, { passive: true });
-      addEventListener('resize', measure);
-      measure();
-
       // The phone menu. A native dialog keeps the page behind it out of reach,
       // closes with Escape and gives the focus back to the button.
       const menu = document.querySelector<HTMLDialogElement>('#menu')!;

@@ -1,0 +1,16 @@
+{
+  // A tiny Worker that sends www.fahadpatwary.com to fahadpatwary.com and Gymrep's old address to gymrep.alekkho.com.
+  // Publish it again only when it changes: npx wrangler deploy --config wrangler.redirects.jsonc
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fahadpatwary-redirects",
+  "main": "worker/redirects.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "www.fahadpatwary.com", "custom_domain": true },
+    { "pattern": "gymrep.fahadpatwary.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "send_metrics": false
+}
