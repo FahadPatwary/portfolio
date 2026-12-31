@@ -5,20 +5,58 @@ import mark from '../assets/mark/mark-on-dark.svg?url&inline';
 import Icon from '../components/Icon.astro';
 import { links, menu } from '../links';
 
-interface Props { title: string; description?: string; person?: boolean; missing?: boolean }
-const { title, description, person = false, missing = false } = Astro.props;
+interface Props { title: string; description?: string; person?: boolean; crumb?: string; missing?: boolean }
+const { title, description, person = false, crumb, missing = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const share = new URL('/share.png', Astro.site).href;
-const about = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Person',
+const home = 'https://fahadpatwary.com/';
+
+// What search engines read. The ids let every page point at the same person and site.
+// `person` marks the pages that are about Fahad: only those carry the full description.
+const me = { '@id': home + '#person' };
+const page = {
+  '@type': person ? 'ProfilePage' : 'WebPage',
+  '@id': canonical + '#page',
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': home + '#website' },
+  ...(person ? { mainEntity: me } : { author: me }),
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': home + '#website',
+  url: home,
   name: 'Fahad Ahmed Patwary',
-  url: 'https://fahadpatwary.com/',
-  jobTitle: 'Software engineer',
-  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'Bangladesh' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'United International University' },
+  alternateName: ['Fahad Patwary', 'fahadpatwary.com'],
+  inLanguage: 'en',
+  publisher: me,
+};
+const fahad = {
+  '@type': 'Person',
+  ...me,
+  name: 'Fahad Ahmed Patwary',
+  alternateName: ['Fahad Patwary', 'ফাহাদ আহমেদ পাটোয়ারী'],
+  url: home,
+  ...(person && {
+    image: home + 'fahad-ahmed-patwary.jpg',
+    jobTitle: 'Software engineer',
+    description: 'Software engineer in Dhaka. Founder of Alekkho and maker of Gymrep and PaperInk.',
+    address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'United International University' },
+    worksFor: { '@type': 'Organization', name: 'Alekkho', url: 'https://alekkho.com/' },
+  }),
   sameAs: [links.github, links.linkedin],
-});
+};
+const trail = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Fahad Ahmed Patwary', item: home },
+    { '@type': 'ListItem', position: 2, name: crumb, item: canonical },
+  ],
+};
+const data = JSON.stringify({ '@context': 'https://schema.org', '@graph': [page, website, fahad, ...(crumb ? [trail] : [])] });
 ---
 <!doctype html>
 <html lang="en">
@@ -48,7 +86,7 @@ const about = JSON.stringify({
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-archivo" preload />
     <Font cssVariable="--font-narrow" preload />
-    {person && <script is:inline type="application/ld+json" set:html={about} />}
+    {!missing && <script is:inline type="application/ld+json" set:html={data} />}
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -83,8 +121,8 @@ const about = JSON.stringify({
       <div class="wrap">
         <p><img src={mark} width="32" height="32" alt="" />© 2027 Fahad Ahmed Patwary, Dhaka</p>
         <ul>
-          <li><a href={links.github}>GitHub</a></li>
-          <li><a href={links.linkedin}>LinkedIn</a></li>
+          <li><a href={links.github} rel="me">GitHub</a></li>
+          <li><a href={links.linkedin} rel="me">LinkedIn</a></li>
           <li><a href={links.cv}>CV</a></li>
         </ul>
       </div>
