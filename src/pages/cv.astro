@@ -4,7 +4,7 @@ import Button from '../components/Button.astro';
 import Ending from '../components/Ending.astro';
 import { links } from '../links';
 
-interface Item { name: string; at?: { name: string; href: string }; note: string; points?: string[] }
+interface Item { name: string; at?: { name: string; href: string }; note: string; extra?: string; points?: string[] }
 const sections: { title: string; items: Item[] }[] = [
   { title: 'Experience', items: [
     { name: 'Founder and software engineer', at: { name: 'Alekkho', href: links.alekkhoHome }, note: 'Dhaka, 2026 to now', points: [
@@ -30,7 +30,7 @@ const sections: { title: string; items: Item[] }[] = [
     ] },
   ] },
   { title: 'Education', items: [
-    { name: 'B.Sc. in Computer Science and Engineering', note: 'United International University, 2022 to 2026' },
+    { name: 'B.Sc. in Computer Science and Engineering', note: 'United International University, 2022 to 2026', extra: '50% tuition waiver for all four years, and several scholarships.' },
     { name: 'HSC, GPA 5.00', note: 'Birshrestha Munshi Abdur Rouf Public College, 2021' },
     { name: 'SSC, GPA 5.00', note: 'Motijheel Model High School, 2019' },
   ] },
@@ -72,6 +72,7 @@ const certificates: Item[] = [
               <div>
                 <h3>{i.name}{i.at && <Fragment>, <a href={i.at.href}>{i.at.name}</a></Fragment>}</h3>
                 <p class="soft">{i.note}</p>
+                {i.extra && <p class="soft">{i.extra}</p>}
                 {i.points && <ul>{i.points.map((p) => <li>{p}</li>)}</ul>}
               </div>
             ))}
